@@ -15,6 +15,7 @@
 </p>
 
 [✨ Features](#-features) •
+[🎬 Project Demo Video](#-project-demo-video) •
 [🗺️ Pages & Routes](#%EF%B8%8F-pages--routes) •
 [🛠️ Tech Stack](#%EF%B8%8F-tech-stack) •
 [📁 Project Structure](#-project-structure) •
@@ -29,6 +30,16 @@
 ## 🌟 Overview
 
 **Shoprom** is a full-featured e-commerce web application designed around a clean wholesale marketplace experience. It brings together 13 product collections, interactive catalog filtering and sorting, product quick-view modals, slide-over cart and wishlist drawers, multi-currency pricing, persistent client-side user accounts, a blog with live comments, and an About Us showcase.
+
+---
+
+## 🎬 Project Demo Video
+
+Watch the complete walkthrough and demo of the **Shoprom** project:
+
+[![Watch Full Project Demo Video](https://img.shields.io/badge/▶%20Watch%20Full%20Project%20Video-Google%20Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1FFeWCJlMNq-NOe8Lq0jFULpWjfZ0jXqf/view?usp=drive_link)
+
+🔗 **Video Link:** [https://drive.google.com/file/d/1FFeWCJlMNq-NOe8Lq0jFULpWjfZ0jXqf/view?usp=drive_link](https://drive.google.com/file/d/1FFeWCJlMNq-NOe8Lq0jFULpWjfZ0jXqf/view?usp=drive_link)
 
 ---
 

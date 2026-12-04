@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 130" width="100%" height="130" role="img" aria-label="Shoprom Animated Footer Wave">
+  <defs>
+    <linearGradient id="footGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b132b" />
+      <stop offset="50%" stop-color="#1c2541" />
+      <stop offset="100%" stop-color="#1b4965" />
+    </linearGradient>
+    <linearGradient id="waveTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ec1f5" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#3a86ff" stop-opacity="0.35" />
+    </linearGradient>
+    <clipPath id="footClip">
+      <rect width="1200" height="130" rx="14" ry="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#footClip)">
+    <rect width="1200" height="130" fill="url(#footGrad)" />
+    <path fill="url(#waveTop)" d="M0,38 C280,82 460,4 720,42 C960,76 1080,18 1200,36 L1200,0 L0,0 Z">
+      <animate attributeName="d"
+        values="M0,38 C280,82 460,4 720,42 C960,76 1080,18 1200,36 L1200,0 L0,0 Z;
+                M0,28 C260,4 480,78 720,32 C940,4 1080,68 1200,28 L1200,0 L0,0 Z;
+                M0,38 C280,82 460,4 720,42 C960,76 1080,18 1200,36 L1200,0 L0,0 Z"
+        dur="6s" repeatCount="indefinite" />
+    </path>
+    <text x="600" y="84" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="1" fill="#ffffff">
+      Crafted with care by Visrpariya Krish  •  Shoprom Website
+    </text>
+    <text x="600" y="108" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="400" fill="#a5e3ff">
+      React 19  |  Vite 6  |  React Router v7  |  TypeScript &amp; JSX
+    </text>
+  </g>
+</svg>

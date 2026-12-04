@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="320" role="img" aria-label="Shoprom E-Commerce Storefront Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b132b">
+        <animate attributeName="stop-color" values="#0b132b;#111d3c;#0b132b" dur="8s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#1c2541">
+        <animate attributeName="stop-color" values="#1c2541;#1e3a5f;#1c2541" dur="8s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#1b4965">
+        <animate attributeName="stop-color" values="#1b4965;#2c6e91;#1b4965" dur="8s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ec1f5" />
+      <stop offset="50%" stop-color="#a5e3ff" />
+      <stop offset="100%" stop-color="#3a86ff" />
+    </linearGradient>
+
+    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ec1f5" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#3a86ff" stop-opacity="0.10" />
+    </linearGradient>
+
+    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a5e3ff" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#6ec1f5" stop-opacity="0.28" />
+    </linearGradient>
+
+    <clipPath id="rounded">
+      <rect width="1200" height="320" rx="16" ry="16" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#rounded)">
+    <!-- Background -->
+    <rect width="1200" height="320" fill="url(#bgGrad)" />
+
+    <!-- Subtle Grid Pattern -->
+    <g opacity="0.06" stroke="#ffffff" stroke-width="1">
+      <line x1="0" y1="64" x2="1200" y2="64" />
+      <line x1="0" y1="128" x2="1200" y2="128" />
+      <line x1="0" y1="192" x2="1200" y2="192" />
+      <line x1="0" y1="256" x2="1200" y2="256" />
+      <line x1="200" y1="0" x2="200" y2="320" />
+      <line x1="400" y1="0" x2="400" y2="320" />
+      <line x1="600" y1="0" x2="600" y2="320" />
+      <line x1="800" y1="0" x2="800" y2="320" />
+      <line x1="1000" y1="0" x2="1000" y2="320" />
+    </g>
+
+    <!-- Floating Animated Orbs -->
+    <circle cx="150" cy="80" r="65" fill="#6ec1f5" opacity="0.08">
+      <animate attributeName="cy" values="80;65;80" dur="5s" repeatCount="indefinite" />
+      <animate attributeName="r" values="65;75;65" dur="5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="1050" cy="95" r="90" fill="#3a86ff" opacity="0.10">
+      <animate attributeName="cy" values="95;115;95" dur="6.5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="940" cy="230" r="38" fill="#a5e3ff" opacity="0.09">
+      <animate attributeName="cx" values="940;960;940" dur="7s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Animated Bottom Waves -->
+    <path fill="url(#waveGrad1)" d="M0,250 C220,290 380,210 600,250 C820,290 980,215 1200,250 L1200,320 L0,320 Z">
+      <animate attributeName="d"
+        values="M0,250 C220,290 380,210 600,250 C820,290 980,215 1200,250 L1200,320 L0,320 Z;
+                M0,260 C240,215 400,290 600,245 C800,205 1000,285 1200,255 L1200,320 L0,320 Z;
+                M0,250 C220,290 380,210 600,250 C820,290 980,215 1200,250 L1200,320 L0,320 Z"
+        dur="7s" repeatCount="indefinite" />
+    </path>
+    <path fill="url(#waveGrad2)" d="M0,275 C260,235 440,305 680,265 C900,230 1050,295 1200,270 L1200,320 L0,320 Z">
+      <animate attributeName="d"
+        values="M0,275 C260,235 440,305 680,265 C900,230 1050,295 1200,270 L1200,320 L0,320 Z;
+                M0,265 C220,305 460,235 680,275 C880,305 1060,240 1200,275 L1200,320 L0,320 Z;
+                M0,275 C260,235 440,305 680,265 C900,230 1050,295 1200,270 L1200,320 L0,320 Z"
+        dur="5.5s" repeatCount="indefinite" />
+    </path>
+
+    <!-- Floating Sparkle Dots -->
+    <circle cx="240" cy="195" r="3" fill="#a5e3ff">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="2.5s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="960" cy="65" r="3.5" fill="#6ec1f5">
+      <animate attributeName="opacity" values="1;0.2;1" dur="3s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="880" cy="170" r="2.5" fill="#ffffff">
+      <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="310" cy="70" r="2.5" fill="#6ec1f5">
+      <animate attributeName="opacity" values="0.9;0.2;0.9" dur="3.4s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Brand Pill Badge -->
+    <g transform="translate(470, 42)">
+      <rect width="260" height="32" rx="16" fill="#6ec1f5" fill-opacity="0.16" stroke="#6ec1f5" stroke-opacity="0.55" stroke-width="1" />
+      <circle cx="22" cy="16" r="4.5" fill="#6ec1f5">
+        <animate attributeName="r" values="4;6;4" dur="1.8s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1;0.5;1" dur="1.8s" repeatCount="indefinite" />
+      </circle>
+      <text x="140" y="20" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="1.8" fill="#a5e3ff">
+        WHOLESALE E-COMMERCE
+      </text>
+    </g>
+
+    <!-- Main Title -->
+    <text x="600" y="138" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="700" letter-spacing="6" fill="#ffffff">
+      SHOPROM
+    </text>
+
+    <!-- Animated Accent Underline -->
+    <rect x="460" y="156" width="280" height="4" rx="2" fill="url(#accentGrad)">
+      <animate attributeName="width" values="180;280;180" dur="4s" repeatCount="indefinite" />
+      <animate attributeName="x" values="510;460;510" dur="4s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- Tagline -->
+    <text x="600" y="196" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="400" letter-spacing="0.8" fill="#d8ecff">
+      We Ship Over 45 Million Products Worldwide • Multi-Category Storefront
+    </text>
+
+    <!-- Author Pill -->
+    <g transform="translate(455, 224)">
+      <rect width="290" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1" />
+      <text x="145" y="22" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="0.8" fill="#ffffff">
+        Author: Visrpariya Krish
+      </text>
+    </g>
+  </g>
+</svg>

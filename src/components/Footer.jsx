@@ -113,6 +113,9 @@ export default function Footer() {
                 <li>
                   <Link to="/blog">Blog</Link>
                 </li>
+                <li>
+                  <Link to="/add-product">Add Product</Link>
+                </li>
               </ul>
             </div>
 

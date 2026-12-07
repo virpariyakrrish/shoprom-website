@@ -4,7 +4,6 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import ProductCard from '../assets/ProductCard'
 import {
-  ALL_PRODUCTS,
   COLLECTION_LIST,
   COLOR_SWATCHES,
   SIDEBAR_PROMO_IMAGE,
@@ -16,7 +15,13 @@ const SIDEBAR_FEATURED_IDS = [4, 1, 3]
 
 export default function Collection() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const { setQuickViewProduct, formatPriceRange, addToCart } = useStore()
+  const {
+    allProducts,
+    customProducts,
+    setQuickViewProduct,
+    formatPriceRange,
+    addToCart,
+  } = useStore()
 
   const rawCategory = searchParams.get('category')
   const searchQuery = searchParams.get('q') || ''
@@ -35,7 +40,7 @@ export default function Collection() {
   }, [activeCategory, searchQuery, selectedSize, selectedColor, sortBy, perPage])
 
   const filteredProducts = useMemo(() => {
-    let list = [...ALL_PRODUCTS]
+    let list = [...allProducts]
 
     if (activeCategory && activeCategory !== 'all') {
       list = list.filter((p) => p.categories.includes(activeCategory))
@@ -72,6 +77,9 @@ export default function Collection() {
       case 'price-desc':
         list.sort((a, b) => b.minPrice - a.minPrice)
         break
+      case 'oldest':
+        list.sort((a, b) => a.id - b.id)
+        break
       case 'newest':
         list.sort((a, b) => b.id - a.id)
         break
@@ -83,7 +91,7 @@ export default function Collection() {
     }
 
     return list
-  }, [activeCategory, searchQuery, selectedSize, selectedColor, sortBy])
+  }, [allProducts, activeCategory, searchQuery, selectedSize, selectedColor, sortBy])
 
   const totalItems = filteredProducts.length
   const totalPages = Math.max(1, Math.ceil(totalItems / perPage))
@@ -102,7 +110,7 @@ export default function Collection() {
 
   const sidebarCollections = COLLECTION_LIST.slice(0, 10)
   const sidebarFeatured = SIDEBAR_FEATURED_IDS.map((id) =>
-    ALL_PRODUCTS.find((p) => p.id === id),
+    allProducts.find((p) => p.id === id),
   ).filter(Boolean)
 
   const handleSelectCategory = (slug) => {
@@ -137,23 +145,28 @@ export default function Collection() {
             <h1 className="collections-page-heading">Collections</h1>
 
             <div className="collections-listing-grid">
-              {COLLECTION_LIST.map((col) => (
-                <Link
-                  key={col.slug}
-                  to={`/collection?category=${col.slug}`}
-                  className="collection-dir-card"
-                >
-                  <div className="collection-dir-img-wrap">
-                    <img src={col.image} alt={col.name} loading="lazy" />
-                  </div>
-                  <div>
-                    <span className="collection-dir-title">{col.name}</span>
-                    <span className="collection-dir-count">
-                      {col.productsCount} products
-                    </span>
-                  </div>
-                </Link>
-              ))}
+              {COLLECTION_LIST.map((col) => {
+                const extraCount = customProducts.filter((p) =>
+                  p.categories.includes(col.slug),
+                ).length
+                return (
+                  <Link
+                    key={col.slug}
+                    to={`/collection?category=${col.slug}`}
+                    className="collection-dir-card"
+                  >
+                    <div className="collection-dir-img-wrap">
+                      <img src={col.image} alt={col.name} loading="lazy" />
+                    </div>
+                    <div>
+                      <span className="collection-dir-title">{col.name}</span>
+                      <span className="collection-dir-count">
+                        {col.productsCount + extraCount} products
+                      </span>
+                    </div>
+                  </Link>
+                )
+              })}
             </div>
           </main>
         </div>

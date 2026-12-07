@@ -1,10 +1,19 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { ALL_PRODUCTS, CURRENCY_RATES } from './shopData'
 
 const StoreContext = createContext(null)
 
 const USERS_STORAGE_KEY = 'shoprom_users_v1'
 const SESSION_STORAGE_KEY = 'shoprom_current_user_v1'
+const CUSTOM_PRODUCTS_STORAGE_KEY = 'shoprom_custom_products_v1'
+
+function makeProductHandle(title) {
+  const base = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+  return `${base || 'product'}_${Date.now()}`
+}
 
 function readStorage(key, fallback) {
   try {
@@ -26,6 +35,25 @@ export function StoreProvider({ children }) {
   const [users, setUsers] = useState(() => readStorage(USERS_STORAGE_KEY, []))
   const [currentUserEmail, setCurrentUserEmail] = useState(() =>
     readStorage(SESSION_STORAGE_KEY, null),
+  )
+  const [customProducts, setCustomProducts] = useState(() =>
+    readStorage(CUSTOM_PRODUCTS_STORAGE_KEY, []),
+  )
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        CUSTOM_PRODUCTS_STORAGE_KEY,
+        JSON.stringify(customProducts),
+      )
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [customProducts])
+
+  const allProducts = useMemo(
+    () => [...customProducts, ...ALL_PRODUCTS],
+    [customProducts],
   )
 
   useEffect(() => {
@@ -269,8 +297,87 @@ export function StoreProvider({ children }) {
   const isWishlisted = (productId) =>
     wishlist.some((item) => item.id === productId)
 
+  const addProduct = (input) => {
+    const title = (input.title || '').trim()
+    const minPrice = Number(input.minPrice)
+    const maxPriceRaw =
+      input.maxPrice !== '' && input.maxPrice != null
+        ? Number(input.maxPrice)
+        : minPrice
+    const compareRaw =
+      input.compareMin !== '' && input.compareMin != null
+        ? Number(input.compareMin)
+        : null
+
+    if (!title) {
+      return { ok: false, error: 'Please enter a product title.' }
+    }
+    if (!Number.isFinite(minPrice) || minPrice <= 0) {
+      return { ok: false, error: 'Please enter a valid price greater than 0.' }
+    }
+    if (!Number.isFinite(maxPriceRaw) || maxPriceRaw < minPrice) {
+      return {
+        ok: false,
+        error: 'Max price must be greater than or equal to the base price.',
+      }
+    }
+    if (
+      compareRaw != null &&
+      (!Number.isFinite(compareRaw) || compareRaw <= 0)
+    ) {
+      return {
+        ok: false,
+        error: 'Compare-at price must be a positive number.',
+      }
+    }
+
+    const categories =
+      Array.isArray(input.categories) && input.categories.length > 0
+        ? [...new Set(input.categories)]
+        : ['clothing-and-accessories']
+
+    const image =
+      (input.image || '').trim() ||
+      'https://theme683-wholesale-store.myshopify.com/cdn/shop/products/jack_wolfskin_mens_gecko_fleece_pullover_1_377x356_crop_top.png?v=1557401510'
+
+    const tags = Array.isArray(input.tags)
+      ? input.tags.map((t) => t.trim()).filter(Boolean)
+      : String(input.tags || '')
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean)
+
+    const newProduct = {
+      id: Date.now(),
+      handle: makeProductHandle(title),
+      title,
+      minPrice,
+      maxPrice: maxPriceRaw,
+      compareMin: compareRaw,
+      compareMax: compareRaw,
+      tags,
+      categories,
+      sizes: Array.isArray(input.sizes) ? input.sizes : [],
+      colors: Array.isArray(input.colors) ? input.colors : [],
+      productType: (input.productType || '').trim() || 'General',
+      vendor: (input.vendor || '').trim() || 'Shoprom',
+      image,
+      isCustom: true,
+      createdAt: new Date().toISOString(),
+    }
+
+    setCustomProducts((prev) => [newProduct, ...prev])
+    return { ok: true, product: newProduct }
+  }
+
+  const deleteCustomProduct = (productId) => {
+    setCustomProducts((prev) => prev.filter((p) => p.id !== productId))
+    setCart((prev) => prev.filter((item) => item.product.id !== productId))
+    setWishlist((prev) => prev.filter((item) => item.id !== productId))
+  }
+
   const openProductByHandle = (handle) => {
-    const found = ALL_PRODUCTS.find((p) => p.handle === handle)
+    const found = allProducts.find((p) => p.handle === handle)
     if (found) setQuickViewProduct(found)
   }
 
@@ -312,6 +419,10 @@ export function StoreProvider({ children }) {
         addAccountAddress,
         removeAccountAddress,
         placeOrderFromCart,
+        allProducts,
+        customProducts,
+        addProduct,
+        deleteCustomProduct,
       }}
     >
       {children}

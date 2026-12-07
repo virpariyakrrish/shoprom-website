@@ -41,6 +41,7 @@ export default function Header() {
     location.pathname === '/collection' || location.pathname === '/collections'
   const isBlog = location.pathname.startsWith('/blog')
   const isAbout = location.pathname === '/about'
+  const isAddProduct = location.pathname === '/add-product'
 
   return (
     <header className="site-header">
@@ -189,6 +190,15 @@ export default function Header() {
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   About Us
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/add-product"
+                  className={`main-nav-link ${isAddProduct ? 'active' : ''}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Add Product
                 </Link>
               </li>
             </ul>
